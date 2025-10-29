@@ -1,0 +1,236 @@
+:root {
+  --primary: #008080;
+  --secondary: #00bfa6;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #2d3748;
+  --muted: #718096;
+  --accent: #2a9d8f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+}
+/* ✅ SHIFT CONTENT WHEN SIDEBAR IS PRESENT */
+body.with-sidebar .container {
+  margin-left: 40px;  /* should match or be slightly larger than sidebar width */
+  max-width: calc(1200px - 240px);
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  padding: 14px 0;
+  color: #fff;
+}
+
+.site-header .logo a {
+  color: #fff;
+  font-size: 1.4rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar {
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 12px 20px;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-list a:hover {
+  color: var(--primary);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.hero {
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  padding: 60px 30px;
+  border-radius: 12px;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 2.2rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: var(--secondary);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+@media (max-width: 900px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* dashboard info boxes */
+.info-box {
+  background: var(--secondary);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.info-box i {
+  font-size: 2rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.table th {
+  background: #f0f2f5;
+  text-align: left;
+}
+
+/* 🧩 Control chart size */
+#speciesChart {
+  max-width: 400px;   /* reduce width */
+  max-height: 300px;  /* reduce height */
+  margin: 0 auto;     /* center it */
+  display: block;
+}
+
+/* 📱 Responsive adjustments for dashboard */
+@media (max-width: 900px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .card {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.6rem; }
+  .hero p { font-size: 1rem; }
+  .btn { width: 100%; text-align: center; }
+}
+
+/* =============================== */
+/* 🌿 Footer Design - Pastel Green & Blue Theme */
+/* =============================== */
+footer {
+  background: linear-gradient(135deg, #a8dadc, #bde0fe, #d8f3dc); /* pastel blue to green gradient */
+  color: #2d3748; /* soft dark gray for readable text */
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 0.95rem;
+  margin-top: 40px;
+  border-top: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+footer p {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+footer a {
+  color: #006d77; /* muted teal */
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+footer a:hover {
+  color: #40916c; /* pastel green hover */
+  text-decoration: none;
+}
+
+/* 📱 Responsive Footer */
+@media (max-width: 600px) {
+  footer {
+    font-size: 0.85rem;
+    padding: 18px 8px;
+  }
+}

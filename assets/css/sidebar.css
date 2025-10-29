@@ -1,0 +1,106 @@
+/* ============================
+   🟢 SIDEBAR (Desktop + Mobile)
+   ============================ */
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 220px;
+  height: 100vh;
+  background: #07a791;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar-logo {
+  font-size: 1.4rem;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  margin: 5px 0;
+}
+
+.sidebar ul li a {
+  display: block;
+  color: white;
+  padding: 12px 15px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+  background: #68e2af;
+  border-left: 4px solid #1cc88a;
+}
+
+/* ============================
+   🟢 BODY SHIFT
+   ============================ */
+body.with-sidebar {
+  margin-left: 220px;
+  background: #f8f9fc;
+}
+
+/* ============================
+   📱 MOBILE BEHAVIOR
+   ============================ */
+@media (max-width: 768px) {
+  /* Sidebar becomes hidden by default */
+  .sidebar {
+    transform: translateX(-100%);
+    width: 220px;
+  }
+
+  /* When active (toggled), show sidebar */
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  /* Prevent page content from shifting */
+  body.with-sidebar {
+    margin-left: 0;
+  }
+
+  /* Add menu toggle button */
+  .menu-toggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #07a791;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    z-index: 1100;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  /* When sidebar is open, dim background */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 900;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}
